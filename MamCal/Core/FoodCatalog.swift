@@ -124,7 +124,7 @@ enum FoodCatalog {
         dish("Trà sữa trân châu", "🧋", .snacks, "ly", "Trà sữa có đường và trân châu", 500, 450, 80, 5, 12, 0.5, 55, 180),
         dish("Sinh tố bơ", "🥑", .snacks, "ly", "Bơ, sữa đặc, sữa tươi và đá", 350, 380, 43, 7, 20, 6, 32, 100),
         dish("Sinh tố xoài", "🥭", .snacks, "ly", "Xoài, sữa đặc, sữa tươi và đá", 350, 290, 55, 5, 6, 2.5, 48, 85),
-        dish("Nước mía", "🥤", .snacks, "ly", "Nước mía nguyên vị, chưa thêm topping", 400, 240, 60, 0, 0, 0, 0, 56, 25)
+        dish("Nước mía", "🥤", .snacks, "ly", "Nước mía nguyên vị, chưa thêm topping", 400, 240, 60, 0, 0, 0, 56, 25)
     ]
     private static func dish(_ name: String, _ emoji: String, _ category: MenuCategory,
                              _ unit: String, _ detail: String, _ grams: Double, _ kcal: Double,
