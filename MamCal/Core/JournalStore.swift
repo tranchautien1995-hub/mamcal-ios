@@ -8,6 +8,13 @@ import Combine
     private let url: URL
 
     init(url: URL? = nil) {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--screenshots") {
+            self.url = FileManager.default.temporaryDirectory.appendingPathComponent("mamcal-screenshot-preview.json")
+            self.journal = ScreenshotData.journal()
+            return
+        }
+        #endif
         self.url = url ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("MamCal", isDirectory: true).appendingPathComponent("journal.json")
         guard FileManager.default.fileExists(atPath: self.url.path) else { return }

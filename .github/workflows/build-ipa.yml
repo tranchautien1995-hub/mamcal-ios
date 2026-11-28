@@ -31,6 +31,8 @@ jobs:
         run: xcodebuild -version
       - name: Run iPhone simulator persistence tests
         run: bash scripts/test-ios.sh
+      - name: Capture light and dark interface
+        run: bash scripts/capture-screenshots.sh
       - name: Build and package TrollStore IPA
         run: bash scripts/build-ipa.sh
       - uses: actions/upload-artifact@v4
@@ -39,6 +41,12 @@ jobs:
           path: build/MamCal-iOS15.1-TrollStore.ipa
           if-no-files-found: error
           retention-days: 30
+      - name: Upload interface screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: MamCal-screenshots
+          path: build/screenshots/*.png
+          if-no-files-found: error
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
