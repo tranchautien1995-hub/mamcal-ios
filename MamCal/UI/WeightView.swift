@@ -103,6 +103,7 @@ struct WeightView: View {
                 }
             }.padding(20)
         }.background(Theme.background.ignoresSafeArea()).navigationTitle("Cân nặng")
+            .keyboardDoneButton()
             .onAppear(perform: load).onChange(of: date) { _ in load() }
             .alert("Đã lưu cân nặng", isPresented: $saved) { Button("Xong", role: .cancel) {} }
             .alert("Xóa lần cân này?", isPresented: Binding(get: { deleteDate != nil }, set: { if !$0 { deleteDate = nil } })) {
@@ -129,8 +130,8 @@ struct WeightChart: View {
             let width = max(proxy.size.width - 42, 1)
             let height = max(proxy.size.height - 16, 1)
             let positions = points.map { point in
-                CGPoint(x: 4 + point.date.timeIntervalSince(first) / span * width,
-                        y: 8 + (1 - (point.value - minValue) / (maxValue - minValue)) * height)
+                CGPoint(x: 4 + CGFloat(point.date.timeIntervalSince(first) / span) * width,
+                        y: 8 + CGFloat(1 - (point.value - minValue) / (maxValue - minValue)) * height)
             }
             ZStack(alignment: .topTrailing) {
                 Path { path in

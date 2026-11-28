@@ -49,6 +49,7 @@ struct GoalView: View {
                 if draft == nil { Text("Kiểm tra số nhập: calo 500–10.000, cân nặng 20–400 kg, thay đổi từ -20 đến 20 kg; các chỉ số còn lại không âm.").font(.caption).foregroundColor(.red) }
             }
         }.navigationTitle("Mục tiêu của bạn")
+            .keyboardDoneButton()
             .onAppear(perform: load).onChange(of: DayKey.month(month)) { _ in load() }
             .alert("Đã lưu mục tiêu", isPresented: $saved) { Button("Xong", role: .cancel) {} }
             message: { Text("Lịch và nhật ký của tháng đã cập nhật theo mục tiêu mới.") }

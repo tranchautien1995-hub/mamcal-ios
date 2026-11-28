@@ -69,6 +69,7 @@ struct SettingsView: View {
                 Text("Dữ liệu món ăn và kết quả từ ảnh là ước tính tham khảo. Bạn có thể sửa theo nhãn thực phẩm hoặc khẩu phần thực tế.").font(.footnote).foregroundColor(.secondary)
             }
         }.navigationTitle("Cài đặt")
+            .keyboardDoneButton()
             .onAppear { if !keyLoaded { key = APIKeyStore.read(); keyLoaded = true } }
             .fileExporter(isPresented: $exporter, document: backup, contentType: .json, defaultFilename: "MamCal-\(DayKey.string(Date()))") { result in
                 if case .failure(let error) = result { message = error.localizedDescription }

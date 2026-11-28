@@ -46,6 +46,7 @@ struct PhotoMealView: View {
                 }
             }.padding(20)
         }.background(Theme.background.ignoresSafeArea())
+            .keyboardDoneButton()
             .sheet(isPresented: $showLibrary) {
                 LibraryPicker { selected in
                     if let selected = selected { image = selected; estimate = nil }

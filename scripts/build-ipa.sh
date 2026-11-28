@@ -11,7 +11,8 @@ xcodebuild -project MamCal.xcodeproj -scheme MamCal -configuration Release \
 APP="build/DerivedData/Build/Products/Release-iphoneos/MamCal.app"
 test -f "$APP/MamCal"
 # Ad-hoc signing supplies a CodeDirectory for TrollStore. No Apple account/provisioning profile.
-codesign --force --sign - --timestamp=none "$APP"
+codesign --force --sign - --timestamp=none --generate-entitlement-der \
+  --entitlements scripts/TrollStore.entitlements "$APP"
 codesign --verify --deep --strict "$APP"
 mkdir -p build/Payload
 ditto "$APP" build/Payload/MamCal.app

@@ -1,7 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-DEVICE_ID=$(xcrun simctl list devices booted -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(d["udid"] for runtime,devices in data["devices"].items() if "iOS" in runtime for d in devices if "iPhone" in d["name"]))')
+DEVICE_ID=$(cat build/simulator-id)
+# Xcode may shut down its simulator after tests. Reuse the selected device and wait until ready.
+xcrun simctl boot "$DEVICE_ID" 2>/dev/null || true
+xcrun simctl bootstatus "$DEVICE_ID" -b
 APP="build/SimulatorData/Build/Products/Debug-iphonesimulator/MamCal.app"
 mkdir -p build/screenshots
 xcrun simctl install "$DEVICE_ID" "$APP"

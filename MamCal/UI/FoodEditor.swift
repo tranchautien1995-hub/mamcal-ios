@@ -63,6 +63,7 @@ struct FoodEditor: View {
                 }.disabled(draft == nil || store.locked)
             }
         }.navigationTitle(existing == nil ? "Thêm món ăn" : "Sửa món ăn").navigationBarTitleDisplayMode(.inline)
+            .keyboardDoneButton()
             .toolbar { ToolbarItem(placement: .navigationBarTrailing) { Button("Đóng") { dismiss() } } }
             .onChange(of: grams) { value in
                 guard let per100 = per100, let g = NumberInput.parse(value), g > 0, g <= 20_000 else { return }
