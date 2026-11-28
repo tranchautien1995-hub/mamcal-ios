@@ -36,7 +36,7 @@ struct DayDetail: View {
                                         Button { editing = food } label: {
                                             VStack(alignment: .leading, spacing: 5) {
                                                 Text(food.name).foregroundColor(.primary).font(.subheadline.weight(.medium))
-                                                Text("\(food.grams.whole) g · \(food.nutrients.calories.whole) kcal\(food.estimated ? " · Ước tính" : "")")
+                                                Text("\(food.portionDescription) · \(food.nutrients.calories.whole) kcal\(food.estimated ? " · Ước tính" : "")")
                                                     .font(.caption).foregroundColor(.secondary)
                                             }.frame(maxWidth: .infinity, alignment: .leading)
                                         }.buttonStyle(.plain)

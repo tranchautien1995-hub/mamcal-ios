@@ -25,7 +25,7 @@ struct PhotoMealView: View {
                     Button { openCamera() } label: { Label("Chụp ảnh", systemImage: "camera.fill").frame(maxWidth: .infinity).padding(14).background(Theme.green.opacity(0.12)).clipShape(RoundedRectangle(cornerRadius: 16)) }
                     Button { showLibrary = true } label: { Label("Chọn ảnh", systemImage: "photo").frame(maxWidth: .infinity).padding(14).background(Theme.green.opacity(0.12)).clipShape(RoundedRectangle(cornerRadius: 16)) }
                 }.disabled(busy)
-                TextField("Mô tả khẩu phần, ví dụ: cơm 150 g, gà 100 g", text: $note)
+                TextField("Ví dụ: 1 tô phở tái lớn, không thêm quẩy", text: $note)
                     .padding(16).background(Theme.card).clipShape(RoundedRectangle(cornerRadius: 16))
                 if busy { ProgressView("Đang ước tính dinh dưỡng…").padding() }
                 else { PrimaryButton(title: "Ước tính từ ảnh", symbol: "sparkles") { analyze() }.disabled(image == nil) }

@@ -2,6 +2,21 @@ import XCTest
 @testable import MamCal
 
 final class JournalStoreTests: XCTestCase {
+    @MainActor func testMenuServingAndOldEntrySurviveReload() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("journal.json")
+        defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        let store = JournalStore(url: url)
+        let day = DayKey.date("2026-11-28")!
+        let old = FoodEntry(name: "Món đã ghi trước đây", grams: 100, nutrients: Nutrients(calories: 130), meal: .lunch)
+        let pho = FoodCatalog.all.first { $0.name == "Phở nạm bò" }!.entry(size: .large, quantity: 2, meal: .dinner)
+        XCTAssertTrue(store.put(old, on: day))
+        XCTAssertTrue(store.put(pho, on: day))
+        let loaded = JournalStore(url: url).log(day)
+        XCTAssertEqual(loaded.foods.first, old)
+        XCTAssertEqual(loaded.foods.last?.serving?.quantity, 2)
+        XCTAssertEqual(loaded.foods.last?.portionDescription, "2 tô lớn")
+        XCTAssertEqual(loaded.total.calories, 1355, accuracy: 0.001)
+    }
     @MainActor func testSaveEditDeleteAndReload() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("journal.json")
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }

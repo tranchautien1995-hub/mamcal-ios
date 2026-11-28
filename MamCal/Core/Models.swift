@@ -67,6 +67,18 @@ enum MealKind: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+struct MenuServing: Codable, Equatable {
+    var menuID: String
+    var size: MenuSize
+    var unit: String
+    var quantity: Double
+    var label: String { "\(quantity.portionAmount) \(unit) \(size.rawValue.lowercased())" }
+    var isValid: Bool {
+        !menuID.isEmpty && menuID.count <= 200 && !unit.isEmpty && unit.count <= 30 &&
+        quantity.isFinite && quantity > 0 && quantity <= 20
+    }
+}
+
 struct FoodEntry: Codable, Identifiable, Equatable {
     var id = UUID()
     var name: String
@@ -74,9 +86,11 @@ struct FoodEntry: Codable, Identifiable, Equatable {
     var nutrients: Nutrients // Values for the entire consumed portion, not per 100 g.
     var meal: MealKind
     var estimated = false
+    var serving: MenuServing? = nil
+    var portionDescription: String { serving?.label ?? "\(grams.whole) g" }
     var isValid: Bool {
         !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && name.count <= 200 &&
-        grams.isFinite && grams > 0 && grams <= 20_000 && nutrients.isValid
+        grams.isFinite && grams > 0 && grams <= 20_000 && nutrients.isValid && (serving?.isValid ?? true)
     }
 }
 
@@ -139,6 +153,7 @@ struct WeekReview {
 }
 
 extension Double {
+    var portionAmount: String { self == rounded() ? whole : String(self) }
     var formattedOne: String { String(format: "%.1f", self) }
     var whole: String { String(format: "%.0f", self) }
 }

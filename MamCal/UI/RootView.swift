@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct RootView: View {
+    @State private var menuPreview = false
     var body: some View {
         TabView {
             NavigationView { CalendarHome() }.navigationViewStyle(.stack)
@@ -11,6 +12,14 @@ struct RootView: View {
                 .tabItem { Label("Mục tiêu", systemImage: "target") }
             NavigationView { SettingsView() }.navigationViewStyle(.stack)
                 .tabItem { Label("Cài đặt", systemImage: "slider.horizontal.3") }
+        }
+        .onAppear {
+            #if DEBUG
+            menuPreview = ProcessInfo.processInfo.arguments.contains("--menu-preview")
+            #endif
+        }
+        .sheet(isPresented: $menuPreview) {
+            NavigationView { FoodComposer(date: Date()) }.navigationViewStyle(.stack)
         }
     }
 }

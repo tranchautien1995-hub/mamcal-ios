@@ -3,12 +3,14 @@ import XCTest
 
 final class NutritionTests: XCTestCase {
     func testPortionAndMealTotals() {
-        let rice = FoodCatalog.all.first { $0.name == "Cơm trắng" }!
-        let chicken = FoodCatalog.all.first { $0.name == "Ức gà chín, bỏ da" }!
-        let total = rice.per100.scaled(1.5) + chicken.per100
-        XCTAssertEqual(total.calories, 360, accuracy: 0.001)
-        XCTAssertEqual(total.protein, 35.05, accuracy: 0.001)
-        XCTAssertEqual(total.carbs, 42.3, accuracy: 0.001)
+        let bun = FoodCatalog.all.first { $0.name == "Bún bò Huế" }!
+        let pho = FoodCatalog.all.first { $0.name == "Phở tái bò" }!
+        let largeBun = bun.entry(size: .large, quantity: 1, meal: .lunch)
+        let halfSmallPho = pho.entry(size: .small, quantity: 0.5, meal: .breakfast)
+        let total = DailyLog(foods: [largeBun, halfSmallPho]).total
+        XCTAssertEqual(total.calories, 872, accuracy: 0.001)
+        XCTAssertEqual(total.protein, 46.25, accuracy: 0.001)
+        XCTAssertEqual(total.carbs, 106.05, accuracy: 0.001)
     }
     func testGoalEqualityCountsAsReached() {
         let goal = MonthGoal()
@@ -74,7 +76,40 @@ final class NutritionTests: XCTestCase {
         XCTAssertEqual(decoded.goals["2026-12"]?.daily.calories, 2200)
     }
     func testCatalogSearchWithoutDiacritics() {
-        XCTAssertTrue(FoodCatalog.search("uc ga").contains { $0.name == "Ức gà chín, bỏ da" })
-        XCTAssertTrue(FoodCatalog.all.allSatisfy { $0.per100.isValid && $0.portion > 0 })
+        XCTAssertTrue(FoodCatalog.search("bun bo lon").contains { $0.name == "Bún bò Huế" })
+        XCTAssertTrue(FoodCatalog.search("pho nam bo").contains { $0.name == "Phở nạm bò" })
+        XCTAssertTrue(FoodCatalog.search("com dia").contains { $0.name == "Cơm tấm sườn bì chả" })
+        XCTAssertFalse(FoodCatalog.search("pho").contains { $0.name == "Bún bò Huế" })
+        XCTAssertTrue(FoodCatalog.all.allSatisfy { $0.referenceNutrients.isValid && $0.referenceGrams > 0 })
+    }
+    func testMenuSizeSearchAndCategoryFilter() {
+        let pho = FoodCatalog.all.first { $0.name == "Phở tái bò" }!
+        XCTAssertEqual(FoodCatalog.matchingPortions(of: pho, query: "phở tái lớn").map(\.size), [.large])
+        XCTAssertEqual(FoodCatalog.matchingPortions(of: pho, query: "phở tái nhỏ").map(\.size), [.small])
+        XCTAssertEqual(FoodCatalog.matchingPortions(of: pho, query: "tô phở tái").count, 3)
+        XCTAssertTrue(FoodCatalog.search("", category: .rice).allSatisfy { $0.category == .rice })
+        XCTAssertEqual(Set(FoodCatalog.all.map(\.id)).count, FoodCatalog.all.count)
+        XCTAssertGreaterThanOrEqual(FoodCatalog.all.count, 60)
+    }
+    func testFullDishQuantitiesAndServingSnapshotRoundTrip() throws {
+        let pho = FoodCatalog.all.first { $0.name == "Phở nạm bò" }!
+        let entry = pho.entry(size: .large, quantity: 2, meal: .dinner)
+        XCTAssertEqual(entry.nutrients.calories, 1225, accuracy: 0.001)
+        XCTAssertEqual(entry.grams, 1550, accuracy: 0.001)
+        XCTAssertEqual(entry.portionDescription, "2 tô lớn")
+        XCTAssertEqual(try JSONDecoder().decode(FoodEntry.self, from: JSONEncoder().encode(entry)), entry)
+        XCTAssertFalse(pho.entry(size: .small, quantity: 0, meal: .lunch).isValid)
+        XCTAssertFalse(pho.entry(size: .small, quantity: -1, meal: .lunch).isValid)
+        XCTAssertEqual(pho.entry(size: .small, quantity: 0.25, meal: .lunch).serving?.quantity.portionAmount, "0.25")
+    }
+    func testVersionOneEntriesWithoutServingStillDecode() throws {
+        let old = FoodEntry(name: "Cơm", grams: 100, nutrients: Nutrients(calories: 130), meal: .lunch)
+        let data = try JSONEncoder().encode(old)
+        let object = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        XCTAssertNil(object["serving"])
+        let decoded = try JSONDecoder().decode(FoodEntry.self, from: data)
+        XCTAssertNil(decoded.serving)
+        XCTAssertEqual(decoded.portionDescription, "100 g")
+        XCTAssertTrue(decoded.isValid)
     }
 }

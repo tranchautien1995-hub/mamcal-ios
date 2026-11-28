@@ -14,4 +14,7 @@ for MODE in light dark; do
   xcrun simctl launch --terminate-running-process "$DEVICE_ID" app.mamcal.personal --screenshots
   sleep 3
   xcrun simctl io "$DEVICE_ID" screenshot "build/screenshots/MamCal-$MODE.png"
+  xcrun simctl launch --terminate-running-process "$DEVICE_ID" app.mamcal.personal --screenshots --menu-preview
+  sleep 3
+  xcrun simctl io "$DEVICE_ID" screenshot "build/screenshots/MamCal-menu-$MODE.png"
 done

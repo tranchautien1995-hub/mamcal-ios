@@ -7,7 +7,9 @@
 - Lịch tháng bắt đầu từ thứ Hai. Bấm ngày để xem, thêm, sửa hoặc xóa bữa ăn. Tổng kcal hiện nhỏ ngay dưới số ngày.
 - Calo **dưới mục tiêu: đỏ**, **bằng hoặc vượt: xanh**. Ngày chưa có món hiện “—”. Quy tắc màu này giữ nguyên cả khi bạn đặt mục tiêu giảm cân, đúng yêu cầu ban đầu.
 - Mỗi ngày chia bữa sáng, trưa, tối, phụ; theo dõi kcal, tinh bột, **đạm/protein (cùng một chất)**, chất béo, chất xơ, đường và natri.
-- Danh mục 38 thực phẩm phổ thông, tìm kiếm tiếng Việt không dấu, nhập số gram để tính khẩu phần; có thể tự nhập hoặc sửa mọi chỉ số.
+- Menu 72 món ăn hoàn chỉnh, chia 5 nhóm: phở/bún/món nước, cơm/món đĩa, bánh mì/xôi, cháo/món nhẹ, ăn vặt/đồ uống. Mỗi món có cỡ nhỏ/vừa/lớn, tổng cộng 216 lựa chọn khẩu phần.
+- Có bún bò Huế, bún bò giò heo/đặc biệt, phở tái bò, phở nạm bò, phở tái nạm, cơm tấm, cơm gà, hủ tiếu, mì Quảng và nhiều món khác. Tìm không dấu, hỗ trợ tìm theo cỡ như `pho tai lon`.
+- Chọn cỡ rồi nhập số tô/đĩa/ổ/phần/ly, ví dụ 1 tô lớn hoặc 0,5 đĩa vừa. Calo và mọi dưỡng chất tự tính theo cả món, có thể sửa trước khi lưu. Nhật ký hiện số lượng và cỡ đã chọn.
 - Chụp ảnh bằng camera hoặc chọn ảnh bằng trình chọn ảnh của iOS 15. Ước tính với OpenAI, kiểm tra/sửa rồi mới lưu.
 - Mục tiêu theo tháng: kcal/ngày, các dưỡng chất, cân đầu tháng và thay đổi cân mong muốn (+ tăng, - giảm).
 - Cân nặng từng ngày, sửa/xóa, biểu đồ 30 ngày và nhận xét tự động so sánh trung bình 7 ngày gần nhất với 7 ngày trước đó. Cần ít nhất 2 ngày cân ở mỗi khoảng; không coi ngày thiếu là 0 kg.
@@ -26,7 +28,7 @@ Bạn cần có TrollStore hoạt động trên máy. IPA này dùng chữ ký a
 ## Bắt đầu sử dụng
 
 1. Vào **Mục tiêu**, chọn ngày thuộc tháng cần đặt, nhập cân đầu tháng, thay đổi mong muốn và kcal mỗi ngày. Mốc khởi tạo là +2 kg/tháng và 2.500 kcal/ngày để bạn chỉnh lại.
-2. Vào **Nhật ký**, bấm một ngày → Thêm món. Chọn món trong danh mục hoặc tự nhập. Dinh dưỡng nhập tay là **tổng cho toàn bộ khẩu phần**, không phải /100 g. Với món danh mục, đổi gram sẽ tự tính lại từ /100 g.
+2. Vào **Nhật ký**, bấm một ngày → Thêm món → **Menu món ăn**. Tìm món hoặc chọn nhóm, bấm cỡ nhỏ/vừa/lớn rồi nhập số lượng. Ví dụ: **Phở nạm bò → Tô lớn → 1 tô**. Có thể nhập `0,5` để ghi nửa phần. Đổi cỡ hoặc số lượng sẽ tính lại toàn bộ dưỡng chất; sau đó có thể chỉnh số liệu cho đúng món thực tế. Với **Thêm món khác**, dinh dưỡng nhập tay là **tổng của khẩu phần đã ăn**.
 3. Vào **Cân nặng** để ghi số cân thực tế. Nhận xét xuất hiện khi hai khoảng tuần đều có đủ số lần ghi.
 4. Vào **Cài đặt → Giao diện** để chọn sáng/tối.
 
@@ -45,7 +47,11 @@ Khóa được lưu bằng iOS Keychain, chỉ truy cập khi thiết bị mở 
 
 ## Dinh dưỡng và mục tiêu
 
-Số liệu thực phẩm phổ thông được làm tròn từ các loại thực phẩm tương ứng trong [USDA FoodData Central](https://fdc.nal.usda.gov/), không phải bảng được kiểm định cho từng công thức Việt Nam hay từng thương hiệu. “Chín/luộc” và “khô” được ghi trong tên món; khối lượng là phần ăn được. Sửa theo nhãn sản phẩm hoặc khẩu phần thực tế khi cần. Gia vị, dầu và nước sốt cần cộng vào bữa ăn.
+Menu dùng **ước tính theo công thức và khẩu phần mẫu trong app**, không phải số đo dinh dưỡng của một quán cụ thể. Mỗi mô tả ghi rõ các thành phần đã tính, gồm món chính và đồ ăn kèm/nước chấm được liệt kê. Năng lượng phở bò cỡ vừa có thể đối chiếu mốc khoảng 430 kcal trong [tài liệu tham khảo về dinh dưỡng tại Việt Nam](https://soms.or.kr/archive/3.DR%20DO%20DIEP-%20OB%20VIETNAM%2025.10.2024.pdf); điều đó không xác nhận toàn bộ 72 công thức trong app.
+
+Cỡ vừa là khẩu phần gốc của từng món; cỡ nhỏ bằng 80%, cỡ lớn bằng 125% cả khối lượng và dưỡng chất của cỡ vừa. Đây là quy ước mẫu để chọn nhanh, không phải chuẩn cỡ tô chung cho các quán. Khối lượng gồm cả nước dùng với món nước. Có thể chỉnh calo và dưỡng chất theo món của quán; các món thêm ngoài mô tả cần ghi riêng. Giá trị tham khảo có thể sai khác theo lượng dầu, nước dùng, thịt và topping.
+
+Phiên bản 1.1 giữ nguyên mã ứng dụng để cài đè qua TrollStore. Dữ liệu cũ vẫn đọc được; các món ghi trước đây được giữ nguyên số liệu và đơn vị gram. Món menu mới lưu thêm cỡ và số lượng, không tự đổi số liệu của bữa ăn cũ khi danh mục cập nhật.
 
 Ước tính từ ảnh không đo chính xác khối lượng hoặc thành phần ẩn. Mục tiêu kg và kcal được nhập riêng; app không tự suy ra rằng +2 kg chắc chắn cần 2.500 kcal hay đảm bảo đạt số cân đó. Các mốc dinh dưỡng khởi tạo là giá trị tham khảo để chỉnh, không phải chỉ định cá nhân hóa.
 

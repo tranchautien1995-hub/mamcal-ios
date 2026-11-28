@@ -64,7 +64,7 @@ struct SettingsView: View {
                 if store.locked { Text("Nhật ký đang khóa để giữ an toàn cho file gốc. Khôi phục bản sao lưu hợp lệ để tiếp tục.").font(.footnote).foregroundColor(.red) }
             }
             Section(header: Text("Về MầmCal")) {
-                Label("MầmCal 1.0 · iOS 15.1+", systemImage: "leaf.fill").foregroundColor(Theme.green)
+                Label("MầmCal 1.1 · iOS 15.1+", systemImage: "leaf.fill").foregroundColor(Theme.green)
                 Text("Protein và đạm là cùng một chỉ số. App theo dõi calo, tinh bột, đạm, chất béo, xơ, đường và natri.").font(.footnote)
                 Text("Dữ liệu món ăn và kết quả từ ảnh là ước tính tham khảo. Bạn có thể sửa theo nhãn thực phẩm hoặc khẩu phần thực tế.").font(.footnote).foregroundColor(.secondary)
             }
