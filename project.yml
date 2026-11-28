@@ -1,0 +1,45 @@
+name: MamCal
+options:
+  minimumXcodeGenVersion: 2.42.0
+  deploymentTarget:
+    iOS: "15.1"
+  xcodeVersion: "16.4"
+  projectFormat: xcode15_3
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.1"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGNING_ALLOWED: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  MamCal:
+    type: application
+    platform: iOS
+    sources:
+      - path: MamCal
+        excludes:
+          - Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.mamcal.personal
+        INFOPLIST_FILE: MamCal/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_EMIT_LOC_STRINGS: NO
+    scheme:
+      testTargets:
+        - MamCalTests
+  MamCalTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/iOSTests
+    dependencies:
+      - target: MamCal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.mamcal.personal.tests
+        GENERATE_INFOPLIST_FILE: YES

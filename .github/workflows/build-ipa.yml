@@ -1,0 +1,48 @@
+name: Build iOS IPA
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test nutrition, dates, goals and weekly comparisons
+        run: swift test
+  ipa:
+    needs: core-tests
+    runs-on: macos-15
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install project generator
+        run: brew install xcodegen
+      - name: Check Xcode
+        run: xcodebuild -version
+      - name: Run iPhone simulator persistence tests
+        run: bash scripts/test-ios.sh
+      - name: Build and package TrollStore IPA
+        run: bash scripts/build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MamCal-iOS15.1-TrollStore
+          path: build/MamCal-iOS15.1-TrollStore.ipa
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-test-results
+          path: build/TestResults.xcresult
+          if-no-files-found: ignore
